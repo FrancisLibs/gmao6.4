@@ -1,0 +1,96 @@
+/* Traitement des tables responsives */
+@media (max-width: 800px) {
+  /* Centrage d'un champ */
+  .table-center {
+    text-align: center;
+  }
+
+  .table .sorting {
+    display: none;
+  }
+
+  .table tr {
+    display: block;
+    margin-bottom: 40px;
+  }
+
+  .table td {
+    display: block;
+    text-align: center;
+  }
+
+  .table td:before {
+    content: attr(data-label);
+    float: left;
+    font-weight: bold;
+  }
+}
+
+/* Edit profil page */
+.edit-profil {
+  width: 100%;
+  margin: auto;
+  margin-top: 50px;
+}
+
+.btn-list {
+  width: 30%;
+}
+
+/* Formulaire nouveau BT  */
+.bloc_date {
+  width: 400px;
+}
+
+.bloc_duree {
+  width: 320px;
+}
+
+.bloc_arret_machine {
+  width: 270px;
+}
+
+/* formulaire de sélection de pièces */
+.resetBtn {
+  margin-left: 10px;
+}
+
+.case_machine {
+  border: solid black 1px;
+  border-radius: 5px;
+  padding-right: 10px;
+  padding-left: 10px;
+  text-align: center;
+}
+
+/* Index pièces et machines */
+.font_size_table {
+  font-size: 0.8em;
+}
+
+/* Index machines largeur champ formulaire */
+.form_width {
+  width: 56%;
+  margin-right: 5px;
+}
+
+/* champs show BT */
+.champs_bt {
+  background-color: white;
+  border-radius: 5px;
+  padding: 2px;
+  padding-left: 4px;
+  margin-left: 10px;
+}
+
+/* Page parts to buy */
+.part-code {
+  width: 100px;
+}
+
+/* Bouton Nouveau... ou autre en deux mots */
+.new-btn {
+  width: 140px;
+  text-align: center;
+  font-size: 1em;
+}

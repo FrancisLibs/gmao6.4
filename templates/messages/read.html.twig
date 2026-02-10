@@ -1,0 +1,13 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Messagerie
+{% endblock %}
+
+{% block body %}
+	<main class="row justify-content-start mt-5">
+		{% include 'user/_photo.html.twig' %}
+		<article class=class="ms-5">
+			{% include 'messages/_read.html.twig' %}
+		</article>
+	</main>
+{% endblock %}

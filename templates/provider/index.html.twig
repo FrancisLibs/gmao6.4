@@ -1,0 +1,27 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Fournisseurs
+{% endblock %}
+
+{% block body %}
+	<main class="row justify-content-start mt-5">
+		{% include 'user/_photo.html.twig' %}
+		<article class="col-12 col-md-11 col-lg-10 col-xl-9">
+			<header>
+				<div class="d-flex justify-content-start align-items-center flex-wrap mb-5">
+					<h1 class="text-primary me-5">Fournisseurs</h1>
+					<a class="btn btn-primary btn-sm" href="{{ path('provider_new') }}" role="button">Nouveau fournisseur</a>
+				</div>
+			</header>
+			<section class="row js-filter">
+				<div>
+					{% include 'provider/_providerList.html.twig' with {providers: providers, mode: mode, documentId: documentId, form: form} only %}
+					{# Navigation #}
+					<div class="col-10 offset-2 navigation js-filter-pagination mb-5">
+						{% include 'provider/_pagination.html.twig' %}
+					</div>
+				</div>
+			</section>
+		</article>
+	</main>
+{% endblock %}

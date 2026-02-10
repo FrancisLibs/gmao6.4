@@ -1,0 +1,10 @@
+controllers:
+    resource: ../src/Controller/
+    type: attribute
+
+liip_imagine_filter:
+  path: /media/cache/{filter}/{path}
+  controller: Liip\ImagineBundle\Controller\ImagineController::filterAction
+  requirements:
+    filter: ".+"
+    path: ".+"

@@ -1,0 +1,13 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Messagerie
+{% endblock %}
+
+{% block body %}
+	<main class="d-flex part-js-filter justify-content-start mt-5">
+		{% include 'user/_photo.html.twig' %}
+		<article class="ms-5">
+			{% include 'messages/_send.html.twig' %}
+			</article>
+		</main>
+	{% endblock %}

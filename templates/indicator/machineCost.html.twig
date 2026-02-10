@@ -1,0 +1,61 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Indicateurs : coût machines
+{% endblock %}
+
+{% block stylesheets %}
+	{{ parent() }}
+	<link rel="stylesheet" href="/assets/css/indicator.css">
+{% endblock %}
+
+{% block body %}
+	<main class="row justify-content-start mt-5">
+		{% include 'user/_photo.html.twig' %}
+		<article class="col-12 col-xl-10">
+			<header>
+				<div class="row">
+					<div class="d-flex justify-content-start align-items-center flex-wrap">
+						<h1 class="page-title me-5 mb-2">Coût pièces détachées/machine</h1>
+						{% include 'indicator/_indicator_navbar.html.twig' %}
+					</div>
+				</div>
+			</header>
+			<section class="mt-4 d-flex justify-content-start flex-wrap">
+				<div class="d-flex justify-content-start mb-3 me-5">
+					<p class="total-cost">Coût total des Pièces détachées :
+						{{ totalPartsPrice }}
+						Euros
+					</p>
+				</div>
+				{% include 'indicator/_dateForm.html.twig' %}
+			</section>
+			<section>
+				<div class="d-flex justify-content-between flex-wrap mt-5">
+					{% if machineDatas %}
+						{% for machine in machineDatas %}
+							<div class="card mb-3" style="width: 17rem;">
+								<div class="card-body">
+									<span class="card-title">
+										<strong>{{ loop.index }}.
+											<a href="{{ path('machine_statistics', {'id': machine.id}) }}">{{ machine.name }}</a>
+										</strong>
+									</span>
+									<p class="card-text">
+										{{ machine.partsPrice ?? 0 }}€
+									</p>
+								</div>
+							</div>
+						{% endfor %}
+					{% else %}
+						<P class="no-data">Il n'y a pas de données pour ces dates</P>
+					{% endif %}
+				</div>
+			</section>
+		</article>
+	</main>
+{% endblock %}
+
+{% block javascripts %}
+	{{ parent() }}
+	<script src="/assets/js/indicators.js" defer></script>
+{% endblock %}

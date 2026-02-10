@@ -1,0 +1,43 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Saisie Bon de Livraison{% endblock %}
+
+{% block body %}
+    <main class="row justify-content-start mt-5 mb-5 deliveryNoteRoute" 
+        data-url-deliveryNoteNumber = {{ url("save_number_in_session") }} {# Info Ajax #}
+        data-url-deliveryNoteDate = {{ url("save_date_in_session") }}
+    >
+        {% include 'user/_photo.html.twig' %}
+        <article class="col-12 col-md-11 col-lg-10 col-xl-7">
+            <header class="row justify-content-start align-items-center">
+                <div class="col-7 col-sm-6 col-md-5 col-lg-6">
+                    <h3 class="text-primary">Saisie Bon de Livraison</h3>
+                </div>
+                <div class="col-4 col-sm-5 col-md-4">
+                    <a class="btn btn-primary btn-sm" href="{{ path('delivery_note_index') }}" role="button">Listes des BL</a>
+                </div>
+            </header>
+            <section class="mt-5">
+                <div class="row justify-content-start align-items-center mt-5 col-12 col-sm-7">
+                    <div class="col-6 col-sm-6">
+                        <a class="btn btn-primary new-btn" href="{{ path('provider_index', {'mode': 'selectProvider'}) }}">Fournisseur</a>
+                    </div>
+                    {% if provider is defined %}
+                        <div class="text-primary text-af-btn col-6 col-xl-6 border rounded p-2 text-center">
+                            {{ provider.name }}
+                        </div>
+                    {% endif %}
+                </div>
+                <div class="row mt-5">
+                    {{ include('delivery_note/_form.html.twig', {'button_label': 'Valider'}) }}
+                </div>
+            </section>
+        </article>
+    </main>
+{% endblock %}
+
+{% block javascripts %}
+    {{ parent() }}
+    {{ encore_entry_script_tags('editDeliveryNote')}}
+    
+{% endblock %}
